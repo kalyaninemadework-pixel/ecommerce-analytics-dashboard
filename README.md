@@ -9,6 +9,10 @@
 
 > An end-to-end ETL pipeline and interactive analytics dashboard designed to process and visualize large-scale e-commerce transactional data in real-time.
 
+<p align="center">
+  <img src="assets/dashboard_mockup.png" width="100%" alt="E-Commerce Dashboard Mockup">
+</p>
+
 ---
 
 ## 📌 Project Overview
