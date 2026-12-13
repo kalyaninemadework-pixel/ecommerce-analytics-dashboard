@@ -1,96 +1,26 @@
-<h1 align="center">🛒 Real-Time E-Commerce Analytics Engine</h1>
+# E-Commerce ETL & Analytics Dashboard
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
-</p>
+An end-to-end Python, SQLite, and Streamlit project that generates realistic Indian e-commerce order data, runs an automated ETL cleaning pipeline, and visualizes sales KPIs interactively.
 
-> An end-to-end ETL pipeline and interactive analytics dashboard designed to process and visualize large-scale e-commerce transactional data in real-time.
+![Dashboard Preview](assets/dashboard_mockup.png)
 
-<p align="center">
-  <img src="assets/dashboard_mockup.png" width="100%" alt="E-Commerce Dashboard Mockup">
-</p>
+## What It Does
 
----
+1. **Synthetic Order Generation (`data_generator.py`):** Uses `Faker('en_IN')` to create 50,000 simulated e-commerce transactions across 5 categories (`Electronics`, `Clothing`, `Home & Kitchen`, `Books`, `Beauty`) over a 1-year window, intentionally introducing ~2% missing `quantity` values to test cleaning logic.
+2. **ETL Pipeline (`etl_pipeline.py`):** Reads `raw_sales_data.csv`, imputes missing quantities, enforces data types, computes `total_revenue` and date dimensions (`order_year`, `order_month`, `order_month_name`), and loads the `sales_data` table into `ecommerce_db.sqlite` via SQLAlchemy.
+3. **Interactive Dashboard (`app.py`):** Connects to `ecommerce_db.sqlite` with SQL and renders category, payment-method, city, and monthly revenue breakdowns using Streamlit and Plotly.
 
-## 📌 Project Overview
-The **Real-Time E-Commerce Analytics Engine** is a robust data engineering solution built to handle over **50,000+ transactional records**. The system ingests raw sales data, performs complex data cleaning and feature engineering using Pandas, loads it into a relational SQLite database, and serves the analytics via a live Streamlit dashboard.
+## Tech Stack
 
-The dashboard provides executives with instant access to critical KPIs such as **Revenue Trends, Average Order Value (AOV), and Category-wise Performance** through optimized, direct SQL queries.
+- Python (`pandas`, `Faker`, `SQLAlchemy`)
+- SQL & SQLite (`sqlite3`)
+- Streamlit & Plotly
 
----
+## Run Locally
 
-## 🏗️ System Architecture
-
-The pipeline follows a standard Extract, Transform, Load (ETL) architecture:
-
-```mermaid
-graph LR
-    A[Raw CSV/JSON Data] -->|Extract| B(Pandas Dataframe)
-    B -->|Transform| C{Data Cleaning & Feature Eng.}
-    C -->|Load| D[(SQLite Data Warehouse)]
-    D -->|SQL Queries| E[Streamlit Dashboard]
-    E -->|Visualizes| F(Revenue Trends & KPIs)
-    
-    classDef database fill:#003B57,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef process fill:#150458,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef frontend fill:#FF4B4B,stroke:#fff,stroke-width:2px,color:#fff;
-    
-    class D database;
-    class B,C process;
-    class E,F frontend;
+```bash
+pip install -r requirements.txt
+python data_generator.py
+python etl_pipeline.py
+streamlit run app.py
 ```
-
----
-
-## 🚀 Key Features
-
-- **Automated ETL Pipeline:** Seamlessly ingests unstructured/messy e-commerce data and transforms it into a structured relational format.
-- **Advanced Data Cleaning:** Handles missing values, deduplication, and anomaly detection to ensure 99% data accuracy.
-- **SQL-Driven Analytics:** Directly queries the database to calculate complex metrics (AOV, Customer Lifetime Value) on the fly.
-- **Interactive UI:** A highly responsive Streamlit dashboard featuring Plotly charts for revenue tracking and geographical sales distribution.
-
----
-
-## 🛠️ Tech Stack
-
-- **Data Processing:** Python, Pandas, NumPy
-- **Database / Storage:** SQLite (Relational DB)
-- **Frontend / Visualization:** Streamlit, Plotly, Matplotlib
-- **Version Control:** Git & GitHub
-
----
-
-## ⚙️ Installation & Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/kalyaninemadework-pixel/ecommerce-analytics-dashboard.git
-   cd ecommerce-analytics-dashboard
-   ```
-
-2. **Create a Virtual Environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-   ```
-
-3. **Install Dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Run the ETL Script (to generate database):**
-   ```bash
-   python src/etl_pipeline.py
-   ```
-
-5. **Launch the Dashboard:**
-   ```bash
-   streamlit run app.py
-   ```
-
----
-<p align="center"><i>Developed by <b>Kalyani Nemade</b> - Data Engineer & Analytics Specialist</i></p>
